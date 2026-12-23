@@ -66,8 +66,10 @@ vim.opt.guicursor =
 	"n-v-c:block,i-ci-ve:block,r-cr:hor20,o:hor50,a:blinkwait700-blinkoff400-blinkon250-Cursor/lCursor,sm:block-blinkwait175-blinkoff150-blinkon175"
 
 vim.opt.foldmethod = "expr"
-vim.opt.foldexpr = "v:lua:vim:tresitter.foldexpr()"
+vim.opt.foldexpr = "v:lua:vim:treesitter.foldexpr()"
 vim.opt.foldlevel = 99
+vim.opt.foldenable = true
+vim.opt.foldcolumn = "1"
 
 vim.opt.splitbelow = true
 vim.opt.splitright = true
@@ -207,6 +209,9 @@ vim.g.maplocalleader = " "
 
 vim.keymap.set("n", "n", "nzzzv", { desc = "Next search result (centered)" })
 vim.keymap.set("n", "N", "Nzzzv", { desc = "Previous search result (centered)" })
+vim.keymap.set("n", "<C-d>", "<C-d>zz", { desc = "Move half page down + centered" })
+vim.keymap.set("n", "<C-u>", "<C-u>zz", { desc = "Move half page up + centered" })
+vim.keymap.set("n", "<leader>h", ":nohlsearch<CR>", { desc = "Remove highlighting" })
 
 vim.keymap.set("n", "<leader>bn", ":bnext<CR>", { desc = "Next Buffer" })
 vim.keymap.set("n", "<leader>bp", ":bprevious<CR>", { desc = "Previous Buffer" })
@@ -303,6 +308,7 @@ vim.pack.add({
 	"https://github.com/mason-org/mason-lspconfig.nvim",
 	"https://github.com/WhoIsSethDaniel/mason-tool-installer.nvim",
 	"https://github.com/stevearc/conform.nvim",
+	"https://github.com/lewis6991/gitsigns.nvim",
 })
 
 -- ===========================================================
@@ -316,6 +322,37 @@ require("kanagawa").setup({
 
 vim.cmd.colorscheme("kanagawa-dragon")
 
+require("gitsigns").setup({
+	signs = {
+		add = { text = "│" },
+		change = { text = "│" },
+		delete = { text = "_" },
+		topdelete = { text = "‾" },
+		changedelete = { text = "~" },
+		untracked = { text = "┆" },
+	},
+	current_line_blame = false,
+})
+
+local gs = require("gitsigns")
+
+vim.keymap.set("n", "]h", function()
+	gs.nav_hunk("next")
+end, { desc = "Next Git hunk" })
+
+vim.keymap.set("n", "[h", function()
+	gs.nav_hunk("prev")
+end, { desc = "Previous Git hunk" })
+
+vim.keymap.set("n", "<leader>gs", gs.stage_hunk, { desc = "Stage Hunk" })
+vim.keymap.set("n", "<leader>gr", gs.reset_hunk, { desc = "Reset Hunk" })
+vim.keymap.set("n", "<leader>gS", gs.stage_buffer, { desc = "Stage file" })
+vim.keymap.set("n", "<leader>gU", gs.reset_buffer_index, { desc = "Unstage file" })
+vim.keymap.set("n", "<leader>gR", gs.reset_buffer, { desc = "Reset file" })
+vim.keymap.set("n", "<leader>gp", gs.preview_hunk)
+vim.keymap.set("n", "<leader>gb", gs.blame_line)
+vim.keymap.set("n", "<leader>gd", gs.diffthis)
+vim.keymap.set("n", "<leader>gt", gs.toggle_current_line_blame)
 -- local function set_transparency()
 -- 	local groups = {
 -- 		"Normal",
