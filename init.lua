@@ -24,6 +24,7 @@ vim.opt.colorcolumn = "100"
 vim.opt.showmatch = true
 vim.opt.cmdheight = 1
 vim.opt.completeopt = "menuone,noinsert,noselect"
+vim.opt.autocomplete = true
 vim.opt.showmode = false
 vim.opt.pumheight = 10
 vim.opt.pumblend = 10
