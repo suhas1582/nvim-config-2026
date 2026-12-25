@@ -310,18 +310,30 @@ vim.pack.add({
 	"https://github.com/WhoIsSethDaniel/mason-tool-installer.nvim",
 	"https://github.com/stevearc/conform.nvim",
 	"https://github.com/lewis6991/gitsigns.nvim",
+	"https://github.com/folke/tokyonight.nvim",
 })
 
 -- ===========================================================
 -- PLUGIN-CONFIG
 -- ===========================================================
-require("kanagawa").setup({
+-- require("kanagawa").setup({
+-- 	transparent = true,
+-- 	undercurl = true,
+-- 	dimInactive = false,
+-- })
+--
+-- vim.cmd.colorscheme("kanagawa-dragon")
+
+require("tokyonight").setup({
+	style = "moon",
 	transparent = true,
-	undercurl = true,
-	dimInactive = false,
+	styles = {
+		sidebars = "transparent",
+		floats = "transparent",
+	},
 })
 
-vim.cmd.colorscheme("kanagawa-dragon")
+vim.cmd([[colorscheme tokyonight]])
 
 require("gitsigns").setup({
 	signs = {
